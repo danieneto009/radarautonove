@@ -22,6 +22,12 @@ Fontes usadas com frequência: Notícias Automotivas, AutoPapo, Auto+ TV, AutoDa
 - `cat`: uma de Lançamentos, Preços, Seminovos, Mercado, Crédito, IPVA, Legislação, Recall, Segurança, Novas marcas, Montadoras, Resultados, Indústria, China, EUA, Europa, América do Sul, Elétricos, Baterias, Tecnologia.
 - `src`: nome do veículo; `url`: link da matéria.
 
+## Números do topo (uma vez por mês)
+A seção `<section class="stats">` do index.html mostra 4 números do mês mais recente. Atualize quando sair dado novo:
+- Fenabrave (emplacamentos de novos), sai por volta do dia 1–4: total autos+comerciais leves+caminhões+ônibus e leves (autos+comerciais leves), com a variação contra o mesmo mês do ano anterior; fatia dos eletrificados nos leves.
+- Fenauto (usados e seminovos), sai por volta do dia 3–7: total negociado no mês e variação contra o mês anterior.
+Use só números da Fenabrave/Fenauto ou de matéria que os cite; edite apenas o conteúdo dos 4 `<div class="stat">`, mantendo o formato (`<span class="chg up">` para alta, `chg down` para queda) e dizendo na descrição o mês e a base de comparação. Faça no mesmo commit da edição do dia.
+
 ## Publicar
 ```bash
 python3 add_news.py edicao_AAAA-MM-DD.json   # valida e insere no index.html

@@ -88,6 +88,11 @@ def main():
     allnews = sorted(clean + old, key=lambda n: n["date"], reverse=True)  # sort estável
     body = "\n[\n" + ",\n".join(" " + json.dumps(n, ensure_ascii=False) for n in allnews) + "\n]\n"
     html = html[: m.start(2)] + body + html[m.end(2):]
+    # Data estática do cabeçalho (o JS também ajusta, mas assim fica certo sem JS e para buscadores)
+    top = date.fromisoformat(allnews[0]["date"])
+    meses = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+    html = re.sub(r'(<strong id="ed-date">)[^<]*(</strong>)',
+                  lambda mm: f"{mm.group(1)}{top.day} {meses[top.month - 1]} {top.year}{mm.group(2)}", html, count=1)
     open(INDEX, "w", encoding="utf-8").write(html)
     br = sum(1 for n in clean if n["region"] == "br")
     print(f"OK: edição {day} com {len(clean)} notícias ({br} Brasil, {len(clean) - br} Mundo). Total no site: {len(allnews)}")
